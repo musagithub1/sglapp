@@ -1,0 +1,234 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: #0f172a;
+    --foreground: #f8fafc;
+  }
+
+  html {
+    @apply antialiased;
+  }
+
+  body {
+    @apply bg-dark-900 text-white;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  /* Safe area for notched devices */
+  .safe-area-top {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-dark-800;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-dark-600 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-dark-500;
+  }
+
+  /* Hide scrollbar but keep functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer components {
+  /* Glass morphism effect */
+  .glass {
+    @apply bg-dark-800/50 backdrop-blur-xl border border-dark-700/50;
+  }
+
+  /* Card shine effect */
+  .card-shine {
+    background: linear-gradient(
+      110deg,
+      transparent 25%,
+      rgba(255, 255, 255, 0.1) 50%,
+      transparent 75%
+    );
+    background-size: 200% 100%;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-400 to-secondary-400;
+  }
+
+  /* Animated gradient border */
+  .gradient-border {
+    position: relative;
+  }
+
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    padding: 2px;
+    background: linear-gradient(
+      45deg,
+      theme('colors.primary.500'),
+      theme('colors.secondary.500'),
+      theme('colors.primary.500')
+    );
+    background-size: 200% 200%;
+    animation: gradient-rotate 3s linear infinite;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+
+  @keyframes gradient-rotate {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  /* Swipeable card styles */
+  .swipe-card {
+    @apply absolute inset-0 rounded-2xl overflow-hidden;
+    touch-action: pan-y;
+  }
+
+  /* Evolution glow effects */
+  .glow-bronze {
+    box-shadow: 0 0 20px theme('colors.card.bronze' / 30%);
+  }
+
+  .glow-silver {
+    box-shadow: 0 0 20px theme('colors.card.silver' / 30%);
+  }
+
+  .glow-gold {
+    box-shadow: 0 0 25px theme('colors.card.gold' / 40%);
+  }
+
+  .glow-titanium {
+    box-shadow: 0 0 25px theme('colors.card.titanium' / 40%);
+  }
+
+  .glow-diamond {
+    box-shadow: 0 0 30px theme('colors.card.diamond' / 50%);
+  }
+
+  .glow-epic {
+    box-shadow: 0 0 40px theme('colors.card.epic' / 60%);
+    animation: epic-glow 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes epic-glow {
+    0% {
+      box-shadow: 0 0 20px theme('colors.card.epic' / 40%);
+    }
+    100% {
+      box-shadow: 0 0 40px theme('colors.card.epic' / 70%);
+    }
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Touch action utilities */
+  .touch-none {
+    touch-action: none;
+  }
+
+  .touch-pan-x {
+    touch-action: pan-x;
+  }
+
+  .touch-pan-y {
+    touch-action: pan-y;
+  }
+
+  /* Aspect ratio utilities */
+  .aspect-card {
+    aspect-ratio: 3 / 4;
+  }
+
+  /* Text shadow */
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  }
+
+  .text-shadow-lg {
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.7);
+  }
+
+  /* Animation delays */
+  .animation-delay-100 {
+    animation-delay: 100ms;
+  }
+
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .animation-delay-300 {
+    animation-delay: 300ms;
+  }
+
+  .animation-delay-500 {
+    animation-delay: 500ms;
+  }
+}
+
+/* PWA Install prompt styles */
+.pwa-install-prompt {
+  @apply fixed bottom-20 left-4 right-4 p-4 bg-dark-800 rounded-2xl border border-dark-700 shadow-2xl z-50;
+}
+
+/* Prevent pull-to-refresh on mobile */
+html {
+  overscroll-behavior-y: contain;
+}
+
+/* Disable text selection on interactive elements */
+button,
+a,
+.no-select {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Input autofill styles */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 30px theme('colors.dark.800') inset !important;
+  -webkit-text-fill-color: theme('colors.white') !important;
+}
